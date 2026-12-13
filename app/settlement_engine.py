@@ -16,7 +16,8 @@ def _balances_paise(expenses, members) -> dict[str, int]:
         total_paise = parse_paise(expense["amount"])
         participants = expense["participants"] or list(members)
         balances[expense["payer"]] += total_paise
-        for person, share in zip(participants, _split_shares_paise(total_paise, len(participants))):
+        shares = _split_shares_paise(total_paise, len(participants))
+        for person, share in zip(participants, shares, strict=True):
             balances[person] -= share
     return balances
 

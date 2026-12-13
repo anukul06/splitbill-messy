@@ -1,6 +1,6 @@
-from contextlib import closing
 import os
 import sqlite3
+from contextlib import closing
 
 from app.config import database_path
 
