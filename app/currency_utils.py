@@ -1,6 +1,6 @@
 import re
 
-_RUPEE_AMOUNT_RE = re.compile(r"^\d+\.\d{2}$")
+_RUPEE_AMOUNT_RE = re.compile(r"^[0-9]+\.[0-9]{2}$")
 
 
 def parse_paise(value) -> int:

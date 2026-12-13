@@ -11,18 +11,7 @@ from app.settlement_engine import settle
 router = APIRouter()
 
 
-def _check_expense(payload, members):
-    if not isinstance(payload, dict):
-        raise ValueError("body")
-    payer = payload.get("payer")
-    if not isinstance(payer, str) or not payer.strip() or payer not in members:
-        raise ValueError("payer")
-    amount = format_paise(parse_paise(payload.get("amount")))
-    raw_description = payload.get("description")
-    description = "" if raw_description is None else raw_description
-    if not isinstance(description, str):
-        raise ValueError("description")
-    chosen = payload.get("participants")
+def _check_participants(chosen, members):
     if chosen is None:
         chosen = list(members)
     if not isinstance(chosen, list) or len(chosen) == 0:
@@ -34,6 +23,21 @@ def _check_expense(payload, members):
         if person in cleaned:
             raise ValueError("duplicate")
         cleaned.append(person)
+    return cleaned
+
+
+def _check_expense(payload, members):
+    if not isinstance(payload, dict):
+        raise ValueError("body")
+    payer = payload.get("payer")
+    if not isinstance(payer, str) or not payer.strip() or payer not in members:
+        raise ValueError("payer")
+    amount = format_paise(parse_paise(payload.get("amount")))
+    raw_description = payload.get("description")
+    description = "" if raw_description is None else raw_description
+    if not isinstance(description, str):
+        raise ValueError("description")
+    cleaned = _check_participants(payload.get("participants"), members)
     return payer, amount, description, cleaned
 
 

@@ -22,7 +22,8 @@ def _balances_paise(expenses, members) -> dict[str, int]:
 
 
 def balances_for(expenses, members):
-    return {member: round(paise / 100, 2) for member, paise in _balances_paise(expenses, members).items()}
+    paise_balances = _balances_paise(expenses, members)
+    return {member: round(paise / 100, 2) for member, paise in paise_balances.items()}
 
 
 def settle(expenses, members):
